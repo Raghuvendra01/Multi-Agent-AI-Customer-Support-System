@@ -219,6 +219,7 @@
       background: #f3f4f6;
       border-radius: 0 10px 10px 10px;
       white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .customer-message{
@@ -374,7 +375,7 @@
   }
 
   function hideTyping(){
-    document.getElementById("typing-indicator").remove();
+    document.getElementById("typing-indicator")?.remove();
   }
 
   function showChat(){
@@ -393,7 +394,7 @@
     div.classList.add("p-2", "px-3");
     div.style.fontSize = "13px";
     div.style.maxWidth = "85%";
-    div.innerText = text;
+    div.innerText = text.trim();
 
     messages.appendChild(div);
     messages.scrollTop = messages.scrollHeight;
@@ -425,6 +426,10 @@
       });
 
       const data = await response.json()
+      // if (!response.ok) {
+      //   throw new Error(data.message || "Request failed");
+      // }
+      // clearTimeout(typingTimeout);
       hideTyping();
       appendMessage(data.reply, "agent");
       input.disabled = false;
